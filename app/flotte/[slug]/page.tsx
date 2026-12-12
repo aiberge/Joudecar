@@ -8,6 +8,7 @@ import { BookingPanel } from "@/components/fleet/booking-panel"
 import { CarCard } from "@/components/fleet/car-card"
 import { Reveal } from "@/components/site/reveal"
 import { carImage, cars, formatMAD, getCar } from "@/lib/cars"
+import { cn } from "@/lib/utils"
 import { site } from "@/lib/site"
 
 type Props = { params: { slug: string } }
@@ -77,8 +78,8 @@ export default function CarPage({ params }: Props) {
               </Reveal>
 
               <Reveal delay={0.1} className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[32px] bg-gradient-to-b from-white to-ivory-300 ring-1 ring-ink/5">
-                <div className="absolute inset-x-[15%] bottom-[12%] h-8 rounded-[100%] bg-ink/20 blur-2xl" />
-                <Image src={carImage(car)} alt={`${car.name} à louer chez Joude Car`} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain p-8 mix-blend-multiply sm:p-14" />
+                {!car.studioImage && <div className="absolute inset-x-[15%] bottom-[12%] h-8 rounded-[100%] bg-ink/20 blur-2xl" />}
+                <Image src={carImage(car)} alt={`${car.name} à louer chez Joude Car`} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className={cn(car.studioImage ? "object-cover" : "object-contain p-8 mix-blend-multiply sm:p-14")} />
               </Reveal>
 
               <Reveal delay={0.15}>

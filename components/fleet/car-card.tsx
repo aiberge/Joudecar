@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { ArrowUpRight, Fuel, Gauge, Users } from "lucide-react"
-import { carImage, formatMAD, type Car } from "@/lib/cars"
+import { carImage, carImageFit, formatMAD, type Car } from "@/lib/cars"
 import { cn } from "@/lib/utils"
 
 export function CarCard({ car, query, className, priority }: { car: Car; query?: string; className?: string; priority?: boolean }) {
@@ -30,7 +30,7 @@ export function CarCard({ car, query, className, priority }: { car: Car; query?:
             fill
             priority={priority}
             sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
-            className="object-contain p-6 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+            className={cn(carImageFit(car), "transition-transform duration-700 ease-out group-hover:scale-[1.06]")}
           />
         </div>
         <div className="px-4 pb-4 pt-5">
