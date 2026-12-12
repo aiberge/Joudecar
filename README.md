@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Joude Car — joudecar.net
 
-## Getting Started
-
-First, run the development server:
+Next.js 14 (App Router) · Tailwind CSS · shadcn/ui (Radix) · framer-motion · lenis · embla · react-day-picker · react-hook-form + zod · sonner
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to edit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+|---|---|
+| Phone, WhatsApp, address, socials, pick-up places | `lib/site.ts` |
+| Cars, prices, specs, photos | `lib/cars.ts` (`studioImage` = new uniform photo) |
+| Section photos (hero, airport, about…) | `lib/images.ts` — `src: null` shows a placeholder |
+| FAQ / rental conditions | `lib/faq.ts` |
+| Customer reviews (section hidden while empty) | `lib/reviews.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+New images go in `public/images/` (sections) and `public/images/cars/` (cars). Prompts are in the redesign plan.
 
-## Learn More
+## Booking flow
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hero search bar → `/flotte?du=…&au=…&lieu=…` → car page `/flotte/[slug]` keeps the dates, shows the live total, and opens WhatsApp with a pre-filled booking message. No payment, no backend.
